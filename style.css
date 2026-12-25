@@ -47,3 +47,8 @@ blockquote{border-left:3px solid var(--acc);margin:16px 0;padding:4px 16px;color
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:13px}
 .tag{display:inline-block;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin-right:6px}
 .art-meta{color:var(--mut);font-size:13px;margin-bottom:14px}
+
+.mut{color:var(--mut);font-size:13px}
+.sponsor-row{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.sponsor-row a{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:4px 12px;font-size:12px}
+.sponsor-row a:hover{text-decoration:none;border-color:var(--acc)}

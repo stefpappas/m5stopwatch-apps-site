@@ -46,3 +46,12 @@ firebase deploy --only hosting --project m5stopwatch-apps
 ## License
 
 MIT — see `LICENSE` (Copyright (c) 2026 stefpappas and M5Stack Technology CO LTD).
+
+## Affiliate links & sponsors
+
+- `assets/aff.js` is the single config file: set `amazonTag` (Amazon Associates tag, e.g. `watchapps-20`)
+  and `kofi` (your Ko-fi page URL). Until `kofi` is set the Ko-fi button stays hidden; GitHub Sponsors
+  points to `https://github.com/sponsors/stefpappas`.
+- Every app page has a **Parts used** table (AliExpress / Amazon search links with `rel="sponsored nofollow"`).
+  For AliExpress Portals, replace the search links with your `s.click.aliexpress.com` links when you have them.
+- Sponsors buttons appear in the footer of every page and `.github/FUNDING.yml` enables the GitHub **Sponsor** button.
