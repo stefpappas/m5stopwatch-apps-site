@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensors — WatchApps</title><meta name="description" content="Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.">
+<meta property="og:title" content="Sensors — WatchApps"><meta property="og:description" content="Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+
+<div class="app-head"><img class="ico" src="/assets/icons/sensors.png" alt="Sensors icon"><div><h1>Sensors</h1><p>Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.</p><div class="pills" style="justify-content:flex-start"><span class="pill">IMU · Mic · Web Audio · WAV recording</span></div></div></div>
+<div class="shots"><figure><img src="/assets/shots/sensors.png" alt="Watch screen while the page is live" loading="lazy"><figcaption>Watch screen while the page is live</figcaption></figure></div>
+<div class="content">
+<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-sensors">Source &amp; firmware on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-sensors/blob/main/README.md">README</a></p>
+
+<p>Open <strong>Sensors</strong> on the StopWatch, join the open Wi-Fi AP <b>M5LIVE</b> and open <code>http://192.168.4.1</code>. The page shows a card per sensor, each with its own toggle switch:</p>
+<table><tr><th>Sensor</th><th>What streams</th></tr>
+<tr><td>Accelerometer</td><td>x / y / z in g + 3-trace live graph</td></tr>
+<tr><td>Gyroscope</td><td>x / y / z in °/s + 3-trace live graph</td></tr>
+<tr><td>Microphone</td><td>level dBFS, peak %, 64-point oscilloscope; <b>Listen to mic</b> (live playback in the browser) and <b>Record</b> (WAV download, up to 60 s)</td></tr>
+<tr><td>Battery</td><td>percent + charging state</td></tr>
+<tr><td>Touch</td><td>x, y, touching / not touching</td></tr>
+<tr><td>Buttons</td><td>A / B down / up</td></tr>
+<tr><td>Uptime</td><td>milliseconds since boot</td></tr></table>
+<p>The page polls <code>/data</code> every 150 ms (JSON, only the enabled sensors are included). Recording and listening can run <b>at the same time</b>: one audio stream feeds both players.</p>
+<h2>How the audio works</h2>
+<ul>
+<li>Mic capture: ES8311 codec at 44.1 kHz, 30 dB in-gain; pairs averaged down to <b>22.05 kHz</b>, 16-bit signed PCM mono.</li>
+<li><code>GET /audio</code> on port 81 (second HTTP server so the stream never blocks <code>/data</code>) streams chunked PCM; the browser schedules buffers through Web Audio with a 120 ms pre-buffer.</li>
+<li>Recording: the page collects the same Int16 chunks and wraps them in a RIFF/WAVE header on Stop → inline player + Download WAV.</li>
+<li>The watch screen shows a LIVE pill and the live values next to the Wi-Fi name.</li>
+</ul>
+<h2>Memory &amp; sockets notes (why it is stable)</h2>
+<p>The ESP32-S3 has ~30 KB free internal RAM in this firmware while PSRAM is plentiful — the display's DMA buffers and lwIP buffers need internal RAM. Two config lines make this app rock solid:</p>
+<pre><code>CONFIG_LWIP_MAX_SOCKETS=20
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096</code></pre>
+<p>plus capping the two HTTP servers at 4 and 2 sockets. Without them the page stalls with <code>EAGAIN</code> or crashes in the display driver when the audio stream starts.</p>
+
+<p style="color:var(--mut);font-size:13px">License: MIT (c) 2026 stefpappas and M5Stack Technology CO LTD. Requires M5Stack StopWatch C152 and the <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5StopWatch-UserDemo</a> project with ESP-IDF 5.5.x.</p>
+</div>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

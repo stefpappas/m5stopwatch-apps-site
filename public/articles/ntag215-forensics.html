@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFC tag forensics: everything an NTAG215 will tell you — WatchApps</title><meta name="description" content="What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.">
+<meta property="og:title" content="NFC tag forensics: everything an NTAG215 will tell you — WatchApps"><meta property="og:description" content="What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+<article class="content" style="max-width:760px;margin:0 auto"><h1 style="margin:38px 0 6px;font-size:32px">NFC tag forensics: everything an NTAG215 will tell you</h1><div class="art-meta">2026-12-25 · NFC / RFID2 / NTAG215</div>
+<p>We built an NFC reader app for the M5Stack StopWatch around the M5Stack Unit RFID2 (WS1850S). The first version showed the UID. The question was: what else will a tag give up?</p>
+<h2>Layer 1 — selection</h2>
+<p>REQA/WUPA, anticollision, SELECT: you get the UID (4, 7 or 10 bytes), ATQA and SAK. For a 7-byte UID the cascade tag <code>0x88</code> and the BCC0/BCC1 check bytes are worth verifying: BCC0 = UID0^UID1^UID2, BCC1 = UID3^UID4^UID5^UID6.</p>
+<h2>Layer 2 — GET_VERSION (0x60)</h2>
+<p>An 8-byte response identifies the silicon without guessing by memory size: <code>00 04 04 02 01 00 11 03</code> → NXP vendor (04), NTAG type (04), subtype 50 pF (02), revision 1.0, storage code 0x11 (504 user bytes = NTAG215), protocol 03 (ISO 14443-3). From that the app derives the page map: 135 pages, user memory pages 4–129, DLock 130, CFG0 131, CFG1 132, PWD 133, PACK 134.</p>
+<h2>Layer 3 — READ (0x30)</h2>
+<p>Each READ returns 4 pages (16 bytes). Dumping the whole tag takes 34 reads. Pages 0–3 hold the UID, lock bytes and the Capability Container (CC: E1 10 3E 00 for NTAG215 → magic, version, 504-byte NDEF area, read/write access).</p>
+<h2>Layer 4 — NDEF</h2>
+<p>From byte 16 the memory is a TLV stream: <code>03</code> NDEF message, <code>FE</code> terminator, optional <code>01</code> lock / <code>02</code> memory control / <code>FD</code> proprietary TLVs. Inside the NDEF message each record has a header byte (MB, ME, CF, SR, IL flags + TNF), type, optional ID and payload. Text records (TNF 1, type T) start with a status byte (encoding + language length), URIs (type U) use the NFC Forum abbreviation table.</p>
+<h2>Layer 5 — counters, signature, config</h2>
+<ul>
+<li>READ_CNT (0x39) gives the one-time programmable NFC tap counter (if enabled).</li>
+<li>READ_SIG (0x3C) returns the 32-byte NXP originality signature (ECC over the UID).</li>
+<li>CFG0/CFG1 decode Mirror (which page mirrors the UID as ASCII), mirror page/byte, module strength for 50 pF variants, counter enable/protection and AuthLim (PWD_AUTH attempts before lock).</li>
+</ul>
+<h2>The result</h2>
+<p>Seven swipeable pages on a 466×466 round screen — card overview, 33 info rows, decoded NDEF, memory dump, chip details, memory map and raw TLV bytes — and every scan saved as a .txt note served from the watch's own Wi-Fi page at 192.168.4.1.</p>
+<p>Code: <a href="/apps/nfc.html">NFC Card app</a> · <a href="https://github.com/stefpappas/m5stopwatch-app-nfc">github.com/stefpappas/m5stopwatch-app-nfc</a></p>
+<p style="margin-top:26px"><a href="/articles">← All articles</a> · <a href="/#apps">Apps</a></p></article>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

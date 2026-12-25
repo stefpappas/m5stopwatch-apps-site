@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuner — WatchApps</title><meta name="description" content="Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.">
+<meta property="og:title" content="Tuner — WatchApps"><meta property="og:description" content="Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+
+<div class="app-head"><img class="ico" src="/assets/icons/tuner.png" alt="Tuner icon"><div><h1>Tuner</h1><p>Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.</p><div class="pills" style="justify-content:flex-start"><span class="pill">Mic pitch detection</span></div></div></div>
+
+<div class="content">
+<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-tuner">Source &amp; firmware on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-tuner/blob/main/README.md">README</a></p>
+
+<p>The <strong>Tuner</strong> captures the microphone, detects the fundamental frequency and shows the note with cents deviation. Tunings: Standard E, Drop D, Drop C, Drop B, Drop A, DADGAD, Open G, Half step down.</p>
+<h2>Install / flash</h2>
+<pre><code>esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin</code></pre>
+<p style="color:var(--mut);font-size:13px">License: MIT (c) 2026 stefpappas and M5Stack Technology CO LTD. Requires M5Stack StopWatch C152 and the <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5StopWatch-UserDemo</a> project with ESP-IDF 5.5.x.</p>
+</div>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WatchApps — M5Stack StopWatch apps</title><meta name="description" content="Open-source apps for the M5Stack StopWatch (C152): NFC Card analyzer with Wi-Fi notes page, live sensors dashboard with microphone streaming, theremin, ToF, metronome, tuner, Wi-Fi test.">
+<meta property="og:title" content="WatchApps — M5Stack StopWatch apps"><meta property="og:description" content="Open-source apps for the M5Stack StopWatch (C152): NFC Card analyzer with Wi-Fi notes page, live sensors dashboard with microphone streaming, theremin, ToF, metronome, tuner, Wi-Fi test.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+
+<section class="hero">
+<div class="pills"><span class="pill">M5Stack StopWatch C152</span><span class="pill">ESP32-S3</span><span class="pill">MCUI firmware</span><span class="pill">MIT</span></div>
+<h1>Apps for the <em>M5Stack StopWatch</em> you can actually use</h1>
+<p>Seven open-source apps — an NFC tag analyzer that shares notes over its own Wi-Fi, a live sensor dashboard with microphone playback and recording, a gesture theremin, a ToF distance meter, a metronome, a tuner and a Wi-Fi scanner. Source, docs and ready-to-flash firmware on GitHub.</p>
+<a class="btn" href="#apps">Browse apps</a><a class="btn ghost" href="/articles">Read the articles</a>
+</section>
+<h2 id="apps" style="font-size:24px;margin-top:18px">Apps</h2>
+<div class="grid"><a class="card" href="/apps/nfc.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/nfc.png" width="56" height="56" style="border-radius:14px" alt=""><h3>NFC Card</h3><p>Read everything a NFC tag will tell you, on a round watch screen — then share it from the watch's own Wi-Fi page.</p><div class="links"><span class="tag">NFC · Unit RFID2 · Wi-Fi notes</span></div></a>
+<a class="card" href="/apps/sensors.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/sensors.png" width="56" height="56" style="border-radius:14px" alt=""><h3>Sensors</h3><p>Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.</p><div class="links"><span class="tag">IMU · Mic · Web Audio · WAV recording</span></div></a>
+<a class="card" href="/apps/tof.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/tof.png" width="56" height="56" style="border-radius:14px" alt=""><h3>ToF 90</h3><p>Distance measurements on the watch from the M5Stack Unit Mini ToF-90 with median filtering and a rolling graph.</p><div class="links"><span class="tag">Unit Mini ToF-90 · VL53L0X</span></div></a>
+<a class="card" href="/apps/theremin.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/theremin.png" width="56" height="56" style="border-radius:14px" alt=""><h3>Theremin</h3><p>Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.</p><div class="links"><span class="tag">IMU gesture synth · PCM stream</span></div></a>
+<a class="card" href="/apps/metronome.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/metronome.png" width="56" height="56" style="border-radius:14px" alt=""><h3>Metronome</h3><p>A clean metronome: set the tempo by tapping or shaking the watch, see the beat on a 4/4 indicator and hear a click synthesised in code.</p><div class="links"><span class="tag">BPM · tap / shake tempo</span></div></a>
+<a class="card" href="/apps/tuner.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/tuner.png" width="56" height="56" style="border-radius:14px" alt=""><h3>Tuner</h3><p>Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.</p><div class="links"><span class="tag">Mic pitch detection</span></div></a>
+<a class="card" href="/apps/wifitest.html" style="display:block;color:inherit;text-decoration:none"><img src="/assets/icons/wifitest.png" width="56" height="56" style="border-radius:14px" alt=""><h3>Wi-Fi Test</h3><p>See what is on your 2.4 GHz air: networks with signal strength, vendor names from the IEEE OUI table and LAN information.</p><div class="links"><span class="tag">Scan · signal · OUI lookup</span></div></a></div>
+<h2 style="font-size:24px">Articles</h2>
+<div class="grid"><a class="card" href="/articles/ntag215-forensics.html" style="display:block;color:inherit;text-decoration:none"><div class="tag">NFC</div><h3>NFC tag forensics: everything an NTAG215 will tell you</h3><p>What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.</p></a>
+<a class="card" href="/articles/live-sensors-server.html" style="display:block;color:inherit;text-decoration:none"><div class="tag">ESP32-S3</div><h3>A live sensor dashboard from a smartwatch in one HTML page</h3><p>How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.</p></a>
+<a class="card" href="/articles/theremin-imu.html" style="display:block;color:inherit;text-decoration:none"><div class="tag">IMU</div><h3>A theremin in your hand: gesture synth on the StopWatch IMU</h3><p>Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.</p></a>
+<a class="card" href="/articles/stuttering-mic-stream.html" style="display:block;color:inherit;text-decoration:none"><div class="tag">debugging</div><h3>Debugging a stuttering microphone stream on an ESP32-S3</h3><p>Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.</p></a></div>
+
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

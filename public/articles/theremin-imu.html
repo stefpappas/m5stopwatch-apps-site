@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A theremin in your hand: gesture synth on the StopWatch IMU — WatchApps</title><meta name="description" content="Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.">
+<meta property="og:title" content="A theremin in your hand: gesture synth on the StopWatch IMU — WatchApps"><meta property="og:description" content="Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+<article class="content" style="max-width:760px;margin:0 auto"><h1 style="margin:38px 0 6px;font-size:32px">A theremin in your hand: gesture synth on the StopWatch IMU</h1><div class="art-meta">2026-12-25 · IMU / synth / audio</div>
+<p>The Theremin app maps the BMI270 accelerometer/gyroscope to a continuous tone. Pick an axis for pitch (front-back or side-side), the other drives volume; remember a neutral pose as the zero reference; then tilt.</p>
+<h2>Musical parts</h2>
+<ul><li>Scale quantisation: major pentatonic, minor pentatonic, chromatic, whole tone.</li><li>Glide 0–3: how fast the pitch follows the hand (portamento, in semitones/s).</li><li>Flip scale / flip modulators; live readout of frequency in Hz and glide.</li></ul>
+<h2>Audio path</h2>
+<p>HAL additions <code>audioStreamBegin/Write/End</code> write raw 16-bit PCM straight to the codec through <code>esp_codec_dev_write</code>, synthesising the sine/saw voice in the app loop — no playback task jitter.</p>
+<p>Optionally attach the M5Stack Unit Mini ToF-90: hand distance from the watch can modulate the sound or switch it on/off. Code: <a href="/apps/theremin.html">Theremin app</a> · <a href="https://github.com/stefpappas/m5stopwatch-app-theremin">github.com/stefpappas/m5stopwatch-app-theremin</a></p>
+<p style="margin-top:26px"><a href="/articles">← All articles</a> · <a href="/#apps">Apps</a></p></article>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

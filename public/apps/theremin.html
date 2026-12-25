@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theremin — WatchApps</title><meta name="description" content="Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.">
+<meta property="og:title" content="Theremin — WatchApps"><meta property="og:description" content="Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+
+<div class="app-head"><img class="ico" src="/assets/icons/theremin.png" alt="Theremin icon"><div><h1>Theremin</h1><p>Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.</p><div class="pills" style="justify-content:flex-start"><span class="pill">IMU gesture synth · PCM stream</span></div></div></div>
+
+<div class="content">
+<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-theremin">Source &amp; firmware on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-theremin/blob/main/README.md">README</a></p>
+
+<p>The <strong>Theremin</strong> uses the BMI270 IMU: pitch comes from tilting the watch on the chosen axis, volume from the other. Pick a scale (major pentatonic, minor pentatonic, chromatic, whole tone), quantization glide 0–3, flip axes, calibrate a neutral pose. The tone is synthesised continuously as a PCM stream straight to the ES8311 codec.</p>
+<ul><li>Optional M5Stack Unit Mini ToF-90: hand distance modulates the sound / switches it on.</li><li>HAL additions: <code>audioStreamBegin/Write/End</code>, <code>setGrovePower</code>.</li></ul>
+<h2>Install / flash</h2>
+<pre><code>esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin</code></pre>
+<p style="color:var(--mut);font-size:13px">License: MIT (c) 2026 stefpappas and M5Stack Technology CO LTD. Requires M5Stack StopWatch C152 and the <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5StopWatch-UserDemo</a> project with ESP-IDF 5.5.x.</p>
+</div>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>

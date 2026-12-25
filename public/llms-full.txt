@@ -1,0 +1,191 @@
+# WatchApps — full text for LLMs
+
+## NFC Card
+
+URL: /apps/nfc.html — Repo: https://github.com/stefpappas/m5stopwatch-app-nfc
+
+Read everything a NFC tag will tell you, on a round watch screen — then share it from the watch's own Wi-Fi page.
+
+NFC Card turns the StopWatch into a pocket NFC analyzer for the M5Stack Unit RFID2 (WS1850S, I²C 0x28). Tap a tag and the watch reads it in seconds, with seven swipeable pages of data.
+What you get on the watch
+
+Card — decimal UID and spaced hex UID, chip model, total / user memory.
+Card Info — 33 rows: UID bytes, ATQA, SAK, GET_VERSION decode, storage, protocol, NFC counter, originality signature, lock bytes, CFG0/CFG1 decoded (Mirror, Mirr page, Mirr byte, Modul, Cnt en, Cnt prot, AuthLim), lock state.
+NDEF Data — decoded text, URI, MIME and external records, word-wrapped and scrollable.
+Memory Dump — raw pages in hex.
+Chip Details — manufacturer byte (e.g. 04 = NXP), BCC0/BCC1 checksum check ok/BAD, internal byte, ATQA, SAK, every GET_VERSION byte (vendor/type/50 pF/revision/storage/protocol), counter, signature, lock status.
+Memory Map — page ranges: header/locks, CC, user area, NDEF TLV size and free space, DLock, CFG0, CFG1, PWD/PACK (hidden).
+NDEF Raw — TLV chain, per-record header flags (MB/ME/CF/SR/IL), TNF, type, payload length and raw TLV bytes.
+
+Notes & the Wi-Fi page
+Every scan is saved automatically as /spiflash/nfc_notes/nfc_<UID>.txt (one note per card, overwritten on re-scan). While the app is open the watch raises the open AP M5NFC and serves a captive web page at http://192.168.4.1: list of notes (auto-refresh every 1.2 s), download as .txt, delete. No app needed on the phone — join the AP and the page opens.
+Hardware
+M5Stack Unit RFID2 on the Grove port (one Grove unit at a time). Raw I²C master on I²C_NUM_1: SDA G10, SCL G11, address 0x28. Tested with NTAG213/215/216 and MIFARE Classic (UID only when memory is unreadable).
+Install / flash
+# build from source: copy app/app_nfc -> main/apps/, common/rfid2 + common/mcui_text.h -> main/apps/common/
+# icon_nfc to main/assets/images + assets.cmake list; include in apps.h; installApp in main.cpp
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## Sensors
+
+URL: /apps/sensors.html — Repo: https://github.com/stefpappas/m5stopwatch-app-sensors
+
+Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.
+
+Open Sensors on the StopWatch, join the open Wi-Fi AP M5LIVE and open http://192.168.4.1. The page shows a card per sensor, each with its own toggle switch:
+SensorWhat streams
+Accelerometerx / y / z in g + 3-trace live graph
+Gyroscopex / y / z in °/s + 3-trace live graph
+Microphonelevel dBFS, peak %, 64-point oscilloscope; Listen to mic (live playback in the browser) and Record (WAV download, up to 60 s)
+Batterypercent + charging state
+Touchx, y, touching / not touching
+ButtonsA / B down / up
+Uptimemilliseconds since boot
+The page polls /data every 150 ms (JSON, only the enabled sensors are included). Recording and listening can run at the same time: one audio stream feeds both players.
+How the audio works
+
+Mic capture: ES8311 codec at 44.1 kHz, 30 dB in-gain; pairs averaged down to 22.05 kHz, 16-bit signed PCM mono.
+GET /audio on port 81 (second HTTP server so the stream never blocks /data) streams chunked PCM; the browser schedules buffers through Web Audio with a 120 ms pre-buffer.
+Recording: the page collects the same Int16 chunks and wraps them in a RIFF/WAVE header on Stop → inline player + Download WAV.
+The watch screen shows a LIVE pill and the live values next to the Wi-Fi name.
+
+Memory & sockets notes (why it is stable)
+The ESP32-S3 has ~30 KB free internal RAM in this firmware while PSRAM is plentiful — the display's DMA buffers and lwIP buffers need internal RAM. Two config lines make this app rock solid:
+CONFIG_LWIP_MAX_SOCKETS=20
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+plus capping the two HTTP servers at 4 and 2 sockets. Without them the page stalls with EAGAIN or crashes in the display driver when the audio stream starts.
+
+## ToF 90
+
+URL: /apps/tof.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tof
+
+Distance measurements on the watch from the M5Stack Unit Mini ToF-90 with median filtering and a rolling graph.
+
+Connect the M5Stack Unit Mini ToF-90 (VL53L0X) to the Grove port. The app powers the port, initialises the sensor over I²C and shows the distance in millimetres with a median filter, history graph and calibration options.
+DetailsMedian-filtered readings and scrolling history.Grove power is switched on when the app opens and released on close.Uses the shared common/tof driver (also used by Theremin as an optional modulator).
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## Theremin
+
+URL: /apps/theremin.html — Repo: https://github.com/stefpappas/m5stopwatch-app-theremin
+
+Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.
+
+The Theremin uses the BMI270 IMU: pitch comes from tilting the watch on the chosen axis, volume from the other. Pick a scale (major pentatonic, minor pentatonic, chromatic, whole tone), quantization glide 0–3, flip axes, calibrate a neutral pose. The tone is synthesised continuously as a PCM stream straight to the ES8311 codec.
+Optional M5Stack Unit Mini ToF-90: hand distance modulates the sound / switches it on.HAL additions: audioStreamBegin/Write/End, setGrovePower.
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## Metronome
+
+URL: /apps/metronome.html — Repo: https://github.com/stefpappas/m5stopwatch-app-metronome
+
+A clean metronome: set the tempo by tapping or shaking the watch, see the beat on a 4/4 indicator and hear a click synthesised in code.
+
+The Metronome keeps tempo on the StopWatch: choose BPM by tapping the screen or shaking the watch (IMU), 4/4 beat dots, and a synthesised click to the built-in speaker — no sound file needed.
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## Tuner
+
+URL: /apps/tuner.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tuner
+
+Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.
+
+The Tuner captures the microphone, detects the fundamental frequency and shows the note with cents deviation. Tunings: Standard E, Drop D, Drop C, Drop B, Drop A, DADGAD, Open G, Half step down.
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## Wi-Fi Test
+
+URL: /apps/wifitest.html — Repo: https://github.com/stefpappas/m5stopwatch-app-wifitest
+
+See what is on your 2.4 GHz air: networks with signal strength, vendor names from the IEEE OUI table and LAN information.
+
+Wi-Fi Test scans the visible 2.4 GHz networks with signal strength, looks up each BSSID's vendor in the IEEE OUI registry (bundled table) and shows LAN information to test your own network.
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+
+## NFC tag forensics: everything an NTAG215 will tell you
+
+URL: /articles/ntag215-forensics.html — Date: 2026-12-25 — Tags: NFC, RFID2, NTAG215
+
+What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.
+
+We built an NFC reader app for the M5Stack StopWatch around the M5Stack Unit RFID2 (WS1850S). The first version showed the UID. The question was: what else will a tag give up?
+Layer 1 — selection
+REQA/WUPA, anticollision, SELECT: you get the UID (4, 7 or 10 bytes), ATQA and SAK. For a 7-byte UID the cascade tag 0x88 and the BCC0/BCC1 check bytes are worth verifying: BCC0 = UID0^UID1^UID2, BCC1 = UID3^UID4^UID5^UID6.
+Layer 2 — GET_VERSION (0x60)
+An 8-byte response identifies the silicon without guessing by memory size: 00 04 04 02 01 00 11 03 → NXP vendor (04), NTAG type (04), subtype 50 pF (02), revision 1.0, storage code 0x11 (504 user bytes = NTAG215), protocol 03 (ISO 14443-3). From that the app derives the page map: 135 pages, user memory pages 4–129, DLock 130, CFG0 131, CFG1 132, PWD 133, PACK 134.
+Layer 3 — READ (0x30)
+Each READ returns 4 pages (16 bytes). Dumping the whole tag takes 34 reads. Pages 0–3 hold the UID, lock bytes and the Capability Container (CC: E1 10 3E 00 for NTAG215 → magic, version, 504-byte NDEF area, read/write access).
+Layer 4 — NDEF
+From byte 16 the memory is a TLV stream: 03 NDEF message, FE terminator, optional 01 lock / 02 memory control / FD proprietary TLVs. Inside the NDEF message each record has a header byte (MB, ME, CF, SR, IL flags + TNF), type, optional ID and payload. Text records (TNF 1, type T) start with a status byte (encoding + language length), URIs (type U) use the NFC Forum abbreviation table.
+Layer 5 — counters, signature, config
+
+READ_CNT (0x39) gives the one-time programmable NFC tap counter (if enabled).
+READ_SIG (0x3C) returns the 32-byte NXP originality signature (ECC over the UID).
+CFG0/CFG1 decode Mirror (which page mirrors the UID as ASCII), mirror page/byte, module strength for 50 pF variants, counter enable/protection and AuthLim (PWD_AUTH attempts before lock).
+
+The result
+Seven swipeable pages on a 466×466 round screen — card overview, 33 info rows, decoded NDEF, memory dump, chip details, memory map and raw TLV bytes — and every scan saved as a .txt note served from the watch's own Wi-Fi page at 192.168.4.1.
+Code: NFC Card app · github.com/stefpappas/m5stopwatch-app-nfc
+
+## A live sensor dashboard from a smartwatch in one HTML page
+
+URL: /articles/live-sensors-server.html — Date: 2026-12-25 — Tags: ESP32-S3, Web Audio, Wi-Fi, microphone
+
+How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.
+
+The StopWatch is an ESP32-S3 with a BMI270 IMU, a microphone on an ES8311 codec, touch, buttons and a battery gauge. The Sensors app exposes all of it to the phone: the watch raises an open AP M5LIVE, serves a page at http://192.168.4.1, and a JSON endpoint at /data polled every 150 ms.
+Design rules that kept it reliable
+
+Sampling lives in the app loop, not in HTTP handlers. The app writes atomics (std::atomic&lt;int32_t&gt;) into a LiveData struct; handlers only format them. No I²C or codec calls inside a request.
+Fixed-size JSON. /data is built with snprintf into a stack buffer — earlier std::string churn every 150 ms fragmented the tiny internal heap.
+Second HTTP server on port 81 for audio. ESP-IDF's httpd handles one connection per task; a streaming handler on port 80 would block /data. Port 81 streams chunked PCM with Access-Control-Allow-Origin: *, and the browser schedules Web Audio buffers with a 120 ms pre-buffer.
+Silence only as a dead-client probe. The audio handler sends 512 bytes of zeros only after ~0.8 s without data, otherwise a short hiccup injects audible gaps; without it a closed browser socket is never detected.
+
+The traps
+ESP32-S3 has plenty of PSRAM (8 MB) and almost no free internal RAM (~30 KB). lwIP and the AMOLED DMA line buffers can only use internal RAM.
+
+CONFIG_LWIP_MAX_SOCKETS=10 was too small for two HTTP servers + keep-alive sessions + DNS → accept() errno 23 (EMFILE). Raised to 20, capped sockets per server (4 and 2).
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384 kept all our stacks and buffers in internal RAM. Lowering to 4096 moved them to PSRAM.
+OOM presented as Guru Meditation StoreProhibited in Panel_AMOLED_Framebuffer::display() — the DMA line buffer was NULL when the audio stream started.
+A 4 KB stack on the audio server task crashed in fwrite during the first log call; raised to 7 KB.
+The mic capture loop must run back-to-back while streaming (50 ms chunk every 70 ms left a 20 ms hole → choppy sound).
+
+Result: accel/gyro graphs, a 64-point microphone oscilloscope, Listen to mic and Record to WAV in the same page. Code: Sensors app · github.com/stefpappas/m5stopwatch-app-sensors
+
+## A theremin in your hand: gesture synth on the StopWatch IMU
+
+URL: /articles/theremin-imu.html — Date: 2026-12-25 — Tags: IMU, synth, audio
+
+Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.
+
+The Theremin app maps the BMI270 accelerometer/gyroscope to a continuous tone. Pick an axis for pitch (front-back or side-side), the other drives volume; remember a neutral pose as the zero reference; then tilt.
+Musical parts
+Scale quantisation: major pentatonic, minor pentatonic, chromatic, whole tone.Glide 0–3: how fast the pitch follows the hand (portamento, in semitones/s).Flip scale / flip modulators; live readout of frequency in Hz and glide.
+Audio path
+HAL additions audioStreamBegin/Write/End write raw 16-bit PCM straight to the codec through esp_codec_dev_write, synthesising the sine/saw voice in the app loop — no playback task jitter.
+Optionally attach the M5Stack Unit Mini ToF-90: hand distance from the watch can modulate the sound or switch it on/off. Code: Theremin app · github.com/stefpappas/m5stopwatch-app-theremin
+
+## Debugging a stuttering microphone stream on an ESP32-S3
+
+URL: /articles/stuttering-mic-stream.html — Date: 2026-12-25 — Tags: debugging, audio, ESP32
+
+Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.
+
+Symptom: the phone played the watch microphone, but the sound stuttered. The serial log was the truth serum.
+1. A 20 ms hole in every 70 ms
+The meter loop sampled 50 ms of audio every 70 ms — fine for a dBFS meter, fatal for a stream. While a listener is connected the capture loop now runs back-to-back.
+2. Injected silence
+To detect closed sockets the streaming handler sent 512 bytes of silence whenever the buffer was empty for 100 ms. One slow chunk = an audible gap. Silence is now sent only after ~0.8 s idle.
+3. A 3 KB ring buffer
+At 22.05 kHz mono that is 68 ms of cushion. Enlarged to 12 KB (~0.5 s) so network jitter never reaches the speaker.
+4. The browser's scheduling
+Buffers were queued with a 50 ms start offset and reset to "now + 50 ms" whenever playback fell behind — every reset was a click. Now: 120 ms initial pre-buffer and stable back-to-back scheduling.
+5. Gain and RAM traps that masked the problem
+Before any of this the meter read −70 dBFS: the requested 10 dB gain lands on the ES8311's lowest step (6 dB). 30 dB fixed both the meter and the audibility. And the first "no sound at all" reports were accept() EMFILE — LWIP_MAX_SOCKETS=10 with two HTTP servers — plus an OOM crash in the display DMA path fixed with SPIRAM_MALLOC_ALWAYSINTERNAL=4096 and LWIP_MAX_SOCKETS=20.
+Full reference: Sensors app · github.com/stefpappas/m5stopwatch-app-sensors
+

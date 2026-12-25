@@ -1,0 +1,25 @@
+# WatchApps — M5Stack StopWatch apps
+
+> Open-source apps and engineering articles for the M5Stack StopWatch (C152, ESP32-S3). Each app has its own GitHub repository with source, install notes, a ready-to-flash firmware image and, where applicable, the web page the app serves.
+
+## Apps
+
+- [NFC Card](/apps/nfc.html): Read everything a NFC tag will tell you, on a round watch screen — then share it from the watch's own Wi-Fi page. Source: https://github.com/stefpappas/m5stopwatch-app-nfc
+- [Sensors](/apps/sensors.html): Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record. Source: https://github.com/stefpappas/m5stopwatch-app-sensors
+- [ToF 90](/apps/tof.html): Distance measurements on the watch from the M5Stack Unit Mini ToF-90 with median filtering and a rolling graph. Source: https://github.com/stefpappas/m5stopwatch-app-tof
+- [Theremin](/apps/theremin.html): Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration. Source: https://github.com/stefpappas/m5stopwatch-app-theremin
+- [Metronome](/apps/metronome.html): A clean metronome: set the tempo by tapping or shaking the watch, see the beat on a 4/4 indicator and hear a click synthesised in code. Source: https://github.com/stefpappas/m5stopwatch-app-metronome
+- [Tuner](/apps/tuner.html): Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in. Source: https://github.com/stefpappas/m5stopwatch-app-tuner
+- [Wi-Fi Test](/apps/wifitest.html): See what is on your 2.4 GHz air: networks with signal strength, vendor names from the IEEE OUI table and LAN information. Source: https://github.com/stefpappas/m5stopwatch-app-wifitest
+
+## Articles
+
+- [NFC tag forensics: everything an NTAG215 will tell you](/articles/ntag215-forensics.html): What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.
+- [A live sensor dashboard from a smartwatch in one HTML page](/articles/live-sensors-server.html): How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.
+- [A theremin in your hand: gesture synth on the StopWatch IMU](/articles/theremin-imu.html): Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.
+- [Debugging a stuttering microphone stream on an ESP32-S3](/articles/stuttering-mic-stream.html): Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.
+
+## Optional
+
+- [Full text for LLMs](/llms-full.txt): every app description and all articles as plain Markdown
+- [GitHub profile](https://github.com/stefpappas): all repositories

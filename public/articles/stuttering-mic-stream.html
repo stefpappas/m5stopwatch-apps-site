@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debugging a stuttering microphone stream on an ESP32-S3 — WatchApps</title><meta name="description" content="Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.">
+<meta property="og:title" content="Debugging a stuttering microphone stream on an ESP32-S3 — WatchApps"><meta property="og:description" content="Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+</head><body>
+<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
+<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<main class="wrap">
+<article class="content" style="max-width:760px;margin:0 auto"><h1 style="margin:38px 0 6px;font-size:32px">Debugging a stuttering microphone stream on an ESP32-S3</h1><div class="art-meta">2026-12-25 · debugging / audio / ESP32</div>
+<p>Symptom: the phone played the watch microphone, but the sound stuttered. The serial log was the truth serum.</p>
+<h2>1. A 20 ms hole in every 70 ms</h2>
+<p>The meter loop sampled 50 ms of audio every 70 ms — fine for a dBFS meter, fatal for a stream. While a listener is connected the capture loop now runs back-to-back.</p>
+<h2>2. Injected silence</h2>
+<p>To detect closed sockets the streaming handler sent 512 bytes of silence whenever the buffer was empty for 100 ms. One slow chunk = an audible gap. Silence is now sent only after ~0.8 s idle.</p>
+<h2>3. A 3 KB ring buffer</h2>
+<p>At 22.05 kHz mono that is 68 ms of cushion. Enlarged to 12 KB (~0.5 s) so network jitter never reaches the speaker.</p>
+<h2>4. The browser's scheduling</h2>
+<p>Buffers were queued with a 50 ms start offset and reset to "now + 50 ms" whenever playback fell behind — every reset was a click. Now: 120 ms initial pre-buffer and stable back-to-back scheduling.</p>
+<h2>5. Gain and RAM traps that masked the problem</h2>
+<p>Before any of this the meter read −70 dBFS: the requested 10 dB gain lands on the ES8311's lowest step (6 dB). 30 dB fixed both the meter and the audibility. And the first "no sound at all" reports were <code>accept() EMFILE</code> — <code>LWIP_MAX_SOCKETS=10</code> with two HTTP servers — plus an OOM crash in the display DMA path fixed with <code>SPIRAM_MALLOC_ALWAYSINTERNAL=4096</code> and <code>LWIP_MAX_SOCKETS=20</code>.</p>
+<p>Full reference: <a href="/apps/sensors.html">Sensors app</a> · <a href="https://github.com/stefpappas/m5stopwatch-app-sensors">github.com/stefpappas/m5stopwatch-app-sensors</a></p>
+<p style="margin-top:26px"><a href="/articles">← All articles</a> · <a href="/#apps">Apps</a></p></article>
+</main>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
+</body></html>
