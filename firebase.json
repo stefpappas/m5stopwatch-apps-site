@@ -1,13 +1,14 @@
 {
   "hosting": {
-    "public": "public",
+    "public": ".",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "README.md",
+      "LICENSE",
+      "**/*.md"
     ],
-    "cleanUrls": true,
-    "trailingSlash": false,
     "headers": [
       {
         "source": "/llms.txt",
