@@ -2,7 +2,7 @@
 
 ## NFC Card
 
-URL: /apps/nfc.html — Repo: https://github.com/stefpappas/m5stopwatch-app-nfc
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/nfc.html — Repo: https://github.com/stefpappas/m5stopwatch-app-nfc
 
 Read everything a NFC tag will tell you, on a round watch screen — then share it from the watch's own Wi-Fi page.
 
@@ -28,7 +28,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## Sensors
 
-URL: /apps/sensors.html — Repo: https://github.com/stefpappas/m5stopwatch-app-sensors
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/sensors.html — Repo: https://github.com/stefpappas/m5stopwatch-app-sensors
 
 Every sensor in the watch streamed live to your phone — with a switch for each one, a live graph and a microphone you can hear and record.
 
@@ -57,7 +57,7 @@ plus capping the two HTTP servers at 4 and 2 sockets. Without them the page stal
 
 ## ToF 90
 
-URL: /apps/tof.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tof
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/tof.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tof
 
 Distance measurements on the watch from the M5Stack Unit Mini ToF-90 with median filtering and a rolling graph.
 
@@ -68,7 +68,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## Theremin
 
-URL: /apps/theremin.html — Repo: https://github.com/stefpappas/m5stopwatch-app-theremin
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/theremin.html — Repo: https://github.com/stefpappas/m5stopwatch-app-theremin
 
 Play a theremin by tilting your wrist — pitch from one axis, volume from the other, with scales, glide and neutral-pose calibration.
 
@@ -79,7 +79,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## Metronome
 
-URL: /apps/metronome.html — Repo: https://github.com/stefpappas/m5stopwatch-app-metronome
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/metronome.html — Repo: https://github.com/stefpappas/m5stopwatch-app-metronome
 
 A clean metronome: set the tempo by tapping or shaking the watch, see the beat on a 4/4 indicator and hear a click synthesised in code.
 
@@ -89,7 +89,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## Tuner
 
-URL: /apps/tuner.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tuner
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/tuner.html — Repo: https://github.com/stefpappas/m5stopwatch-app-tuner
 
 Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in.
 
@@ -99,7 +99,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## Wi-Fi Test
 
-URL: /apps/wifitest.html — Repo: https://github.com/stefpappas/m5stopwatch-app-wifitest
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/wifitest.html — Repo: https://github.com/stefpappas/m5stopwatch-app-wifitest
 
 See what is on your 2.4 GHz air: networks with signal strength, vendor names from the IEEE OUI table and LAN information.
 
@@ -109,7 +109,7 @@ esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWat
 
 ## NFC tag forensics: everything an NTAG215 will tell you
 
-URL: /articles/ntag215-forensics.html — Date: 2026-12-25 — Tags: NFC, RFID2, NTAG215
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/articles/ntag215-forensics.html — Date: 2026-12-25 — Tags: NFC, RFID2, NTAG215
 
 What a single tap on an NTAG215 can extract with a WS1850S reader — UID, ATQA/SAK, GET_VERSION, memory layout, NDEF TLVs, counters, originality signature and configuration bytes.
 
@@ -134,7 +134,7 @@ Code: NFC Card app · github.com/stefpappas/m5stopwatch-app-nfc
 
 ## A live sensor dashboard from a smartwatch in one HTML page
 
-URL: /articles/live-sensors-server.html — Date: 2026-12-25 — Tags: ESP32-S3, Web Audio, Wi-Fi, microphone
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/articles/live-sensors-server.html — Date: 2026-12-25 — Tags: ESP32-S3, Web Audio, Wi-Fi, microphone
 
 How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.
 
@@ -159,7 +159,7 @@ Result: accel/gyro graphs, a 64-point microphone oscilloscope, Listen to mic and
 
 ## A theremin in your hand: gesture synth on the StopWatch IMU
 
-URL: /articles/theremin-imu.html — Date: 2026-12-25 — Tags: IMU, synth, audio
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/articles/theremin-imu.html — Date: 2026-12-25 — Tags: IMU, synth, audio
 
 Turning wrist tilt into pitch and volume: scale quantisation, glide, neutral-pose calibration and a continuous PCM stream to the ES8311 codec — plus an optional ToF distance sensor as modulator.
 
@@ -172,7 +172,7 @@ Optionally attach the M5Stack Unit Mini ToF-90: hand distance from the watch can
 
 ## Debugging a stuttering microphone stream on an ESP32-S3
 
-URL: /articles/stuttering-mic-stream.html — Date: 2026-12-25 — Tags: debugging, audio, ESP32
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/articles/stuttering-mic-stream.html — Date: 2026-12-25 — Tags: debugging, audio, ESP32
 
 Five separate causes of choppy audio when streaming PCM from the watch mic to a browser — and the measurement that pointed at each one.
 

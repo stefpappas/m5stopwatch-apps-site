@@ -3,10 +3,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A live sensor dashboard from a smartwatch in one HTML page — WatchApps</title><meta name="description" content="How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.">
 <meta property="og:title" content="A live sensor dashboard from a smartwatch in one HTML page — WatchApps"><meta property="og:description" content="How the Sensors app streams accelerometer, gyroscope, microphone audio, battery and touch from an ESP32-S3 watch to a phone browser — and the RAM and socket traps that had to be fixed first.">
-<link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/icons/nfc.png">
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../assets/icons/nfc.png">
 </head><body>
-<header><div class="wrap"><a class="brand" href="/">Watch<span>Apps</span></a>
-<nav><a href="/#apps">Apps</a><a href="/articles">Articles</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="../index.html">Watch<span>Apps</span></a>
+<nav><a href="../index.html#apps">Apps</a><a href="../articles/index.html">Articles</a><a href="../llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
 <main class="wrap">
 <article class="content" style="max-width:760px;margin:0 auto"><h1 style="margin:38px 0 6px;font-size:32px">A live sensor dashboard from a smartwatch in one HTML page</h1><div class="art-meta">2026-12-25 · ESP32-S3 / Web Audio / Wi-Fi / microphone</div>
 <p>The StopWatch is an ESP32-S3 with a BMI270 IMU, a microphone on an ES8311 codec, touch, buttons and a battery gauge. The Sensors app exposes all of it to the phone: the watch raises an open AP <b>M5LIVE</b>, serves a page at <code>http://192.168.4.1</code>, and a JSON endpoint at <code>/data</code> polled every 150 ms.</p>
@@ -26,8 +26,8 @@
 <li>A 4 KB stack on the audio server task crashed in <code>fwrite</code> during the first log call; raised to 7 KB.</li>
 <li>The mic capture loop must run back-to-back while streaming (50 ms chunk every 70 ms left a 20 ms hole → choppy sound).</li>
 </ol>
-<p>Result: accel/gyro graphs, a 64-point microphone oscilloscope, <b>Listen to mic</b> and <b>Record to WAV</b> in the same page. Code: <a href="/apps/sensors.html">Sensors app</a> · <a href="https://github.com/stefpappas/m5stopwatch-app-sensors">github.com/stefpappas/m5stopwatch-app-sensors</a></p>
-<p style="margin-top:26px"><a href="/articles">← All articles</a> · <a href="/#apps">Apps</a></p></article>
+<p>Result: accel/gyro graphs, a 64-point microphone oscilloscope, <b>Listen to mic</b> and <b>Record to WAV</b> in the same page. Code: <a href="../apps/sensors.html">Sensors app</a> · <a href="https://github.com/stefpappas/m5stopwatch-app-sensors">github.com/stefpappas/m5stopwatch-app-sensors</a></p>
+<p style="margin-top:26px"><a href="../articles/index.html">← All articles</a> · <a href="../index.html#apps">Apps</a></p></article>
 </main>
 <footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a></div></footer>
 </body></html>

@@ -3,7 +3,7 @@
 Promotional website for the M5Stack StopWatch (C152) custom apps:
 **NFC Card · Sensors · ToF 90 · Theremin · Metronome · Tuner · Wi-Fi Test**
 
-Live: **https://m5stopwatch-apps.web.app**
+Live: **https://m5stopwatch-apps.web.app** · GitHub Pages mirror: **https://stefpappas.github.io/m5stopwatch-apps-site/**
 
 ## What is here
 
