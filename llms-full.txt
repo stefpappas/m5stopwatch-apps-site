@@ -107,6 +107,18 @@ Wi-Fi Test scans the visible 2.4 GHz networks with signal strength, looks up eac
 Install / flash
 esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
 
+## BLE MIDI
+
+URL: https://stefpappas.github.io/m5stopwatch-apps-site/apps/blemidi.html — Repo: https://github.com/stefpappas/m5stopwatch-app-blemidi — FM-1 firmware: https://github.com/stefpappas/mvave-fm1-chordmove
+
+Stream six axes of watch motion as MIDI CC messages over Bluetooth LE MIDI to an M-VAVE FM-1 running the ChordMove firmware.
+
+Open BLE MIDI on the StopWatch: a start screen with a BLUETOOTH on/off switch and a CONNECT button. CONNECT advertises as the BLE-MIDI peripheral StopWatch MIDI (service 03B80E5A-EDE8-4B33-A751-6CE34EC4C700, MIDI I/O characteristic 7772E5DB-3868-4112-A1A9-F2669D106BF3, no pairing). On a link the app switches to the IMU screen: CC 74 X tilt (accel X), CC 71 Y tilt (inverted), CC 73 Z tilt (64 = flat), CC 75 twist (gyro Z), CC 76 pitch rate (gyro X), CC 77 roll rate (gyro Y). A CC moves only when its value changes by 2+ counts, so MIDI LEARN captures the axis you move.
+Controls: left button (A) locks Y, right button (B) locks X, a tap locks the rotation CCs; hold A+B to exit.
+The FM-1 (ChordMove firmware, Felucca base) is the BLE-MIDI central; MENU > CONNECT has BLUETOOTH and AUTO CONNECT switches. MIDI LEARN: hold GLO and press D4, turn the knob, tilt the watch; OCT+ saves.
+Install / flash
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-blemidi-20261226.bin
+
 ## NFC tag forensics: everything an NTAG215 will tell you
 
 URL: https://stefpappas.github.io/m5stopwatch-apps-site/articles/ntag215-forensics.html — Date: 2026-12-25 — Tags: NFC, RFID2, NTAG215

@@ -90,6 +90,10 @@
       {
         "source": "/apps/wifitest",
         "destination": "/apps/wifitest.html"
+      },
+      {
+        "source": "/apps/blemidi",
+        "destination": "/apps/blemidi.html"
       }
     ]
   }
