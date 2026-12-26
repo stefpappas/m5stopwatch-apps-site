@@ -1,6 +1,6 @@
 // Affiliate & sponsor config — edit these values only.
 window.SITE = {
-  amazonTag: "",                                      // e.g. "watchapps-20"  -> added as &tag=... to every Amazon link
+  amazonTag: "watchapps-20",                                      // e.g. "watchapps-20"  -> added as &tag=... to every Amazon link
   kofi: "https://ko-fi.com/watchapps",                                           // e.g. "https://ko-fi.com/watchapps"  -> Ko-fi button is hidden while empty
   githubSponsors: "https://github.com/sponsors/stefpappas"
 };
