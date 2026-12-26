@@ -11,6 +11,7 @@
 - [Metronome](https://stefpappas.github.io/m5stopwatch-apps-site/apps/metronome.html): A clean metronome: set the tempo by tapping or shaking the watch, see the beat on a 4/4 indicator and hear a click synthesised in code. Source: https://github.com/stefpappas/m5stopwatch-app-metronome
 - [Tuner](https://stefpappas.github.io/m5stopwatch-apps-site/apps/tuner.html): Tune your instrument with the watch: hold it near the strings and read the note and cents — with seven tunings built in. Source: https://github.com/stefpappas/m5stopwatch-app-tuner
 - [Wi-Fi Test](https://stefpappas.github.io/m5stopwatch-apps-site/apps/wifitest.html): See what is on your 2.4 GHz air: networks with signal strength, vendor names from the IEEE OUI table and LAN information. Source: https://github.com/stefpappas/m5stopwatch-app-wifitest
+- [Full firmware image](https://github.com/stefpappas/m5stopwatch-firmware): the complete custom firmware image (all apps, one flash) for the M5Stack StopWatch — esptool write-flash at 0x20000.
 - [BLE MIDI](https://stefpappas.github.io/m5stopwatch-apps-site/apps/blemidi.html): Stream six axes of watch motion as MIDI CC messages over Bluetooth LE MIDI to an M-VAVE FM-1 running the ChordMove firmware. Source: https://github.com/stefpappas/m5stopwatch-app-blemidi · FM-1 firmware: https://github.com/stefpappas/mvave-fm1-chordmove
 
 ## Articles

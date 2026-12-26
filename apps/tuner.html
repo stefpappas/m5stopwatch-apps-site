@@ -16,11 +16,12 @@
 <div class="shots"><figure><img src="../assets/shots/tuner.png" alt="Tuner: A string, -3 cents, in tune" loading="lazy"><figcaption>Tuner: A string, -3 cents, in tune</figcaption></figure></div>
 
 <div class="content">
-<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-tuner">Source &amp; firmware on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-tuner/blob/main/README.md">README</a></p>
+<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-tuner">Source on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-firmware">Full firmware image</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-tuner/blob/main/README.md">README</a></p>
 
 <p>The <strong>Tuner</strong> captures the microphone, detects the fundamental frequency and shows the note with cents deviation. Tunings: Standard E, Drop D, Drop C, Drop B, Drop A, DADGAD, Open G, Half step down.</p>
 <h2>Install / flash</h2>
-<pre><code>esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin</code></pre>
+<pre><code>git clone https://github.com/stefpappas/m5stopwatch-firmware
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 m5stopwatch-firmware/firmware/StopWatch-UserDemo-full-20261227.bin</code></pre>
 <h2>Parts used</h2>
 <table><tr><th>Part</th><th>Where to buy</th></tr><tr><td><b>M5Stack StopWatch (C152)</b><br><span class="mut">the watch itself — ESP32-S3, AMOLED, IMU, mic, Wi-Fi/BLE</span></td><td><a class="aff" href="https://www.aliexpress.com/w/wholesale-m5stack+stopwatch.html" rel="sponsored nofollow noopener" target="_blank">AliExpress</a> · <a class="aff" href="https://www.amazon.com/s?k=m5stack+stopwatch+c152" rel="sponsored nofollow noopener" target="_blank">Amazon</a> · <a href="https://shop.m5stack.com/search?q=m5stack+stopwatch+c152" rel="noopener" target="_blank">M5Stack store</a></td></tr></table>
 <p class="mut" style="font-size:12px">Affiliate links — as an Amazon Associate I earn from qualifying purchases. Buying through these links supports this project at no extra cost to you.</p>

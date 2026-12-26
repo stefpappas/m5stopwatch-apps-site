@@ -16,12 +16,13 @@
 <div class="shots"><figure><img src="../assets/shots/tof.png" alt="ToF 90: 423 mm with range gauge" loading="lazy"><figcaption>ToF 90: 423 mm with range gauge</figcaption></figure></div>
 
 <div class="content">
-<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-tof">Source &amp; firmware on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-tof/blob/main/README.md">README</a></p>
+<p><a class="btn" href="https://github.com/stefpappas/m5stopwatch-app-tof">Source on GitHub</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-firmware">Full firmware image</a> <a class="btn ghost" href="https://github.com/stefpappas/m5stopwatch-app-tof/blob/main/README.md">README</a></p>
 
 <p>Connect the M5Stack <strong>Unit Mini ToF-90</strong> (VL53L0X) to the Grove port. The app powers the port, initialises the sensor over I²C and shows the distance in millimetres with a median filter, history graph and calibration options.</p>
 <h2>Details</h2><ul><li>Median-filtered readings and scrolling history.</li><li>Grove power is switched on when the app opens and released on close.</li><li>Uses the shared <code>common/tof</code> driver (also used by Theremin as an optional modulator).</li></ul>
 <h2>Install / flash</h2>
-<pre><code>esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin</code></pre>
+<pre><code>git clone https://github.com/stefpappas/m5stopwatch-firmware
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 m5stopwatch-firmware/firmware/StopWatch-UserDemo-full-20261227.bin</code></pre>
 <h2>Parts used</h2>
 <table><tr><th>Part</th><th>Where to buy</th></tr><tr><td><b>M5Stack StopWatch (C152)</b><br><span class="mut">the watch itself — ESP32-S3, AMOLED, IMU, mic, Wi-Fi/BLE</span></td><td><a class="aff" href="https://www.aliexpress.com/w/wholesale-m5stack+stopwatch.html" rel="sponsored nofollow noopener" target="_blank">AliExpress</a> · <a class="aff" href="https://www.amazon.com/s?k=m5stack+stopwatch+c152" rel="sponsored nofollow noopener" target="_blank">Amazon</a> · <a href="https://shop.m5stack.com/search?q=m5stack+stopwatch+c152" rel="noopener" target="_blank">M5Stack store</a></td></tr><tr><td><b>M5Stack Unit Mini ToF-90 (VL53L0X)</b><br><span class="mut">laser distance sensor unit</span></td><td><a class="aff" href="https://www.aliexpress.com/w/wholesale-m5stack+tof90.html" rel="sponsored nofollow noopener" target="_blank">AliExpress</a> · <a class="aff" href="https://www.amazon.com/s?k=m5stack+tof90+vl53l0x" rel="sponsored nofollow noopener" target="_blank">Amazon</a> · <a href="https://shop.m5stack.com/search?q=m5stack+tof90+vl53l0x" rel="noopener" target="_blank">M5Stack store</a></td></tr></table>
 <p class="mut" style="font-size:12px">Affiliate links — as an Amazon Associate I earn from qualifying purchases. Buying through these links supports this project at no extra cost to you.</p>
