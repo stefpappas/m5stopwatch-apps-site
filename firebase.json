@@ -44,6 +44,26 @@
     ],
     "rewrites": [
       {
+        "source": "/articles",
+        "destination": "/articles/index.html"
+      },
+      {
+        "source": "/articles/ntag215-forensics",
+        "destination": "/articles/ntag215-forensics.html"
+      },
+      {
+        "source": "/articles/live-sensors-server",
+        "destination": "/articles/live-sensors-server.html"
+      },
+      {
+        "source": "/articles/theremin-imu",
+        "destination": "/articles/theremin-imu.html"
+      },
+      {
+        "source": "/articles/stuttering-mic-stream",
+        "destination": "/articles/stuttering-mic-stream.html"
+      },
+      {
         "source": "/apps/nfc",
         "destination": "/apps/nfc.html"
       },
@@ -70,10 +90,6 @@
       {
         "source": "/apps/wifitest",
         "destination": "/apps/wifitest.html"
-      },
-      {
-        "source": "/articles",
-        "destination": "/articles/index.html"
       }
     ]
   }
