@@ -24,7 +24,7 @@ M5Stack Unit RFID2 on the Grove port (one Grove unit at a time). Raw I²C master
 Install / flash
 # build from source: copy app/app_nfc -> main/apps/, common/rfid2 + common/mcui_text.h -> main/apps/common/
 # icon_nfc to main/assets/images + assets.cmake list; include in apps.h; installApp in main.cpp
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## Sensors
 
@@ -64,7 +64,7 @@ Distance measurements on the watch from the M5Stack Unit Mini ToF-90 with median
 Connect the M5Stack Unit Mini ToF-90 (VL53L0X) to the Grove port. The app powers the port, initialises the sensor over I²C and shows the distance in millimetres with a median filter, history graph and calibration options.
 DetailsMedian-filtered readings and scrolling history.Grove power is switched on when the app opens and released on close.Uses the shared common/tof driver (also used by Theremin as an optional modulator).
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## Theremin
 
@@ -75,7 +75,7 @@ Play a theremin by tilting your wrist — pitch from one axis, volume from the o
 The Theremin uses the BMI270 IMU: pitch comes from tilting the watch on the chosen axis, volume from the other. Pick a scale (major pentatonic, minor pentatonic, chromatic, whole tone), quantization glide 0–3, flip axes, calibrate a neutral pose. The tone is synthesised continuously as a PCM stream straight to the ES8311 codec.
 Optional M5Stack Unit Mini ToF-90: hand distance modulates the sound / switches it on.HAL additions: audioStreamBegin/Write/End, setGrovePower.
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## Metronome
 
@@ -85,7 +85,7 @@ A clean metronome: set the tempo by tapping or shaking the watch, see the beat o
 
 The Metronome keeps tempo on the StopWatch: choose BPM by tapping the screen or shaking the watch (IMU), 4/4 beat dots, and a synthesised click to the built-in speaker — no sound file needed.
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## Tuner
 
@@ -95,7 +95,7 @@ Tune your instrument with the watch: hold it near the strings and read the note 
 
 The Tuner captures the microphone, detects the fundamental frequency and shows the note with cents deviation. Tunings: Standard E, Drop D, Drop C, Drop B, Drop A, DADGAD, Open G, Half step down.
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## Wi-Fi Test
 
@@ -105,7 +105,7 @@ See what is on your 2.4 GHz air: networks with signal strength, vendor names fro
 
 Wi-Fi Test scans the visible 2.4 GHz networks with signal strength, looks up each BSSID's vendor in the IEEE OUI registry (bundled table) and shows LAN information to test your own network.
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261227.bin
 
 ## BLE MIDI
 
@@ -117,7 +117,7 @@ Open BLE MIDI on the StopWatch: a start screen with a BLUETOOTH on/off switch an
 Controls: left button (A) locks Y, right button (B) locks X, a tap locks the rotation CCs; hold A+B to exit.
 The FM-1 (ChordMove firmware, Felucca base) is the BLE-MIDI central; MENU > CONNECT has BLUETOOTH and AUTO CONNECT switches. MIDI LEARN: hold GLO and press D4, turn the knob, tilt the watch; OCT+ saves.
 Install / flash
-esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-blemidi-20261226.bin
+esptool.py --chip esp32s3 -p PORT -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-blemidi-20261227.bin
 
 ## NFC tag forensics: everything an NTAG215 will tell you
 
