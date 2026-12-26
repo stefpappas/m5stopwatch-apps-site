@@ -1,15 +1,24 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Not found — WatchApps</title><meta name="description" content="Page not found">
-<meta property="og:title" content="Not found — WatchApps"><meta property="og:description" content="Page not found">
-<link rel="stylesheet" href="/m5stopwatch-apps-site/style.css"><link rel="icon" href="/m5stopwatch-apps-site/assets/icons/nfc.png">
+<title>Page not found — M5Stack StopWatch apps</title><meta name="description" content="Page not found">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css" id="css-link"><link rel="icon" href="/assets/icons/nfc.png" id="icon-link">
 </head><body>
-<header><div class="wrap"><a class="brand" href="/m5stopwatch-apps-site/index.html">Watch<span>Apps</span></a>
-<nav><a href="/m5stopwatch-apps-site/index.html#apps">Apps</a><a href="/m5stopwatch-apps-site/articles/index.html">Articles</a><a href="/m5stopwatch-apps-site/llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="/" data-r="index.html">Watch<span>Apps</span></a>
+<nav><a href="/" data-r="index.html#apps">Apps</a><a href="/" data-r="articles/index.html">Articles</a><a href="/" data-r="llms.txt">llms.txt</a><a href="https://github.com/stefpappas">GitHub</a></nav></div></header>
 <main class="wrap">
-<div class="content"><h1 style="margin-top:60px">404</h1><p>That page does not exist. <a href="/m5stopwatch-apps-site/index.html">Back to home</a></p></div>
+<div class="content"><h1 style="margin-top:60px">404</h1>
+<p>That page does not exist. <a href="/" data-r="index.html">Back to home</a> · <a href="/" data-r="articles/index.html">Articles</a></p></div>
 </main>
-<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a> · device firmware based on <a href="https://github.com/m5stack/M5StopWatch-UserDemo">M5Stack StopWatch-UserDemo</a><div class="sponsor-row"><a id="sponsor-btn" href="https://github.com/sponsors/stefpappas" rel="noopener">♥ GitHub Sponsors</a><a id="kofi-btn" href="#" rel="noopener">☕ Ko-fi</a></div></div></footer>
-<script src="assets/aff.js" defer></script>
+<footer><div class="wrap">M5Stack StopWatch (C152) custom apps — MIT license · source on <a href="https://github.com/stefpappas">GitHub</a></div></footer>
+<script>
+(function(){
+  var R = location.pathname.indexOf('/m5stopwatch-apps-site/') === 0 ? '/m5stopwatch-apps-site/' : '/';
+  document.getElementById('css-link').href = R + 'style.css';
+  document.getElementById('icon-link').href = R + 'assets/icons/nfc.png';
+  document.querySelectorAll('[data-r]').forEach(function(a){ a.href = R + a.getAttribute('data-r'); });
+  var s = document.createElement('script'); s.src = R + 'assets/aff.js'; s.defer = true; document.body.appendChild(s);
+})();
+</script>
 </body></html>
