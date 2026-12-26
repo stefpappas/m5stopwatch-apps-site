@@ -42,7 +42,39 @@
         ]
       }
     ],
-    "cleanUrls": true,
-    "trailingSlash": false
+    "rewrites": [
+      {
+        "source": "/apps/nfc",
+        "destination": "/apps/nfc.html"
+      },
+      {
+        "source": "/apps/sensors",
+        "destination": "/apps/sensors.html"
+      },
+      {
+        "source": "/apps/tof",
+        "destination": "/apps/tof.html"
+      },
+      {
+        "source": "/apps/theremin",
+        "destination": "/apps/theremin.html"
+      },
+      {
+        "source": "/apps/metronome",
+        "destination": "/apps/metronome.html"
+      },
+      {
+        "source": "/apps/tuner",
+        "destination": "/apps/tuner.html"
+      },
+      {
+        "source": "/apps/wifitest",
+        "destination": "/apps/wifitest.html"
+      },
+      {
+        "source": "/articles",
+        "destination": "/articles/index.html"
+      }
+    ]
   }
 }
